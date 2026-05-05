@@ -1,26 +1,117 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --brand: #8B4513;
+  --brand-light: #A0522D;
+  --brand-dark: #6B3410;
+  --accent: #D4A853;
+  --stone: #F5F0EB;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background-color: #fafaf8;
+  color: #1a1a1a;
+}
+
+/* react-day-picker v9 — keep all rdp- class names intact */
+.rdp-root {
+  --rdp-accent-color: #8B4513 !important;
+  --rdp-accent-background-color: #f5ece3 !important;
+  font-family: inherit;
+  max-width: 100% !important;
+  width: 100% !important;
+}
+
+.rdp-months,
+.rdp-month {
+  width: 100%;
+}
+
+.rdp-month_caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0 8px;
+}
+
+/* Force the table to fill full width with equal columns */
+.rdp-month_grid {
+  width: 100% !important;
+  table-layout: fixed !important;
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+.rdp-weekdays {
+  width: 100%;
+}
+
+.rdp-weekday {
+  text-align: center;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #9ca3af;
+  padding: 0 0 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rdp-week {
+  width: 100%;
+}
+
+.rdp-day {
+  text-align: center;
+  padding: 2px 1px;
+}
+
+.rdp-day_button {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: background 0.15s;
+  border: none;
+  background: none;
+}
+
+.rdp-day_button:hover:not(:disabled) {
+  background-color: #f5ece3;
+}
+
+.rdp-selected .rdp-day_button,
+.rdp-range_start .rdp-day_button,
+.rdp-range_end .rdp-day_button {
+  background-color: #8B4513 !important;
+  color: white !important;
+  font-weight: 600;
+}
+
+.rdp-range_middle .rdp-day_button {
+  background-color: #f5ece3 !important;
+  color: #1a1a1a !important;
+  border-radius: 0;
+}
+
+.rdp-outside .rdp-day_button {
+  opacity: 0.3;
+}
+
+.rdp-today .rdp-day_button {
+  font-weight: 700;
+  color: #8B4513;
 }

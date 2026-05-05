@@ -1,65 +1,227 @@
 import Image from "next/image";
+import Link from "next/link";
+import { MapPin, Star, Users, Calendar, CheckCircle } from "lucide-react";
+import { apartments } from "@/lib/apartments";
+import ApartmentCard from "@/components/ApartmentCard";
 
-export default function Home() {
+const propertyImages = [
+  { src: "/images/property/property-1.jpg", alt: "Drone snimak imanja Apartmani LUX" },
+  { src: "/images/property/property-2.jpg", alt: "Apartmani LUX - ulaz sa natpisom" },
+  { src: "/images/property/property-3.jpg", alt: "Uređeno dvorište i vrt" },
+];
+
+const features = [
+  { icon: MapPin, title: "Odlična lokacija", desc: "U srcu prirode, daleko od gradske vreve" },
+  { icon: Star, title: "Vrhunska usluga", desc: "Posvećeni smo vašem komforu i zadovoljstvu" },
+  { icon: Users, title: "Za sve generacije", desc: "Idealno za parove, porodice i grupe" },
+  { icon: Calendar, title: "Online rezervacija", desc: "Jednostavna rezervacija s pregledom dostupnosti" },
+];
+
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
+    <>
+      {/* ── Hero ── */}
+      <section className="relative h-[70vh] min-h-[420px] flex items-center justify-center overflow-hidden">
         <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
+          src="/images/property/property-1.jpg"
+          alt="Apartmani LUX"
+          fill
           priority
+          className="object-cover"
+          sizes="100vw"
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+        <div className="absolute inset-0 bg-black/45" />
+        <div className="relative z-10 text-center text-white px-4 max-w-3xl mx-auto">
+          <p className="text-[#D4A853] font-semibold tracking-widest uppercase text-sm mb-3">
+            Dobrodošli u
+          </p>
+          <h1 className="text-4xl md:text-6xl font-bold mb-4 leading-tight">
+            Apartmane LUX
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+          <p className="text-lg md:text-xl text-gray-200 mb-8 leading-relaxed">
+            Udobni apartmani okruženi prekrasnom crnogorskom prirodom.
+            Savršen odmor za vas i vašu porodicu.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-3 justify-center">
+            <Link
+              href="/apartments"
+              className="bg-[#8B4513] hover:bg-[#6B3410] text-white font-semibold px-8 py-3 rounded-lg transition-colors text-lg"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+              Pregledaj apartmane
+            </Link>
+            <Link
+              href="/#about"
+              className="bg-white/20 hover:bg-white/30 backdrop-blur text-white font-semibold px-8 py-3 rounded-lg transition-colors text-lg border border-white/30"
             >
-              Learning
-            </a>{" "}
-            center.
+              Saznaj više
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Feature strip ── */}
+      <section className="bg-[#8B4513] text-white py-8">
+        <div className="max-w-6xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-6">
+          {features.map(({ icon: Icon, title, desc }) => (
+            <div key={title} className="flex flex-col items-center text-center gap-2">
+              <Icon size={28} className="text-[#D4A853]" />
+              <p className="font-semibold text-sm md:text-base">{title}</p>
+              <p className="text-xs text-white/75 hidden md:block">{desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ── About ── */}
+      <section id="about" className="max-w-6xl mx-auto px-4 py-16 scroll-mt-16">
+        <div className="grid md:grid-cols-2 gap-12 items-center">
+          <div>
+            <p className="text-[#8B4513] font-semibold uppercase tracking-wider text-sm mb-2">O nama</p>
+            <h2 className="text-3xl md:text-4xl font-bold mb-5 text-gray-900">
+              Vaš dom daleko od doma
+            </h2>
+            <p className="text-gray-600 leading-relaxed mb-4">
+              Apartmani LUX su oaza mira i komfora smještena u bajkovitom crnogorskom
+              pejzažu. Nudimo četiri pažljivo uređena apartmana različitih veličina —
+              savršena za svaku vrstu posjete.
+            </p>
+            <p className="text-gray-600 leading-relaxed mb-6">
+              Uređeni vrt, gazebo s roštiljem i mirna okolina čine ovaj smještaj idealnim
+              mjestom za opuštanje, porodični odmor ili romantično bekstvo od svakodnevice.
+            </p>
+            <ul className="space-y-2">
+              {[
+                "Besplatan WiFi i parking",
+                "Potpuno opremljene kuhinje",
+                "Zajednički vrt i roštilj",
+                "Okruženi prirodom",
+              ].map((item) => (
+                <li key={item} className="flex items-center gap-2 text-gray-700">
+                  <CheckCircle size={18} className="text-[#8B4513] shrink-0" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3">
+            {propertyImages.map((img, i) => (
+              <div
+                key={img.src}
+                className={`relative rounded-xl overflow-hidden ${
+                  i === 0 ? "col-span-2 h-52" : "h-40"
+                }`}
+              >
+                <Image
+                  src={img.src}
+                  alt={img.alt}
+                  fill
+                  className="object-cover hover:scale-105 transition-transform duration-500"
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Property gallery ── */}
+      <section className="bg-[#F5F0EB] py-16">
+        <div className="max-w-6xl mx-auto px-4">
+          <div className="text-center mb-10">
+            <p className="text-[#8B4513] font-semibold uppercase tracking-wider text-sm mb-2">Galerija</p>
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900">Naše imanje</h2>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {propertyImages.map((img) => (
+              <div key={img.src} className="relative h-64 rounded-xl overflow-hidden group">
+                <Image
+                  src={img.src}
+                  alt={img.alt}
+                  fill
+                  className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Apartments preview ── */}
+      <section className="max-w-6xl mx-auto px-4 py-16">
+        <div className="text-center mb-10">
+          <p className="text-[#8B4513] font-semibold uppercase tracking-wider text-sm mb-2">Smještaj</p>
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">Naši apartmani</h2>
+          <p className="text-gray-500 max-w-xl mx-auto">
+            Odaberite apartman koji odgovara vašim potrebama i rezervišite odmah online.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {apartments.map((apt) => (
+            <ApartmentCard key={apt.id} apartment={apt} />
+          ))}
         </div>
-      </main>
-    </div>
+        <div className="text-center mt-10">
+          <Link
+            href="/apartments"
+            className="inline-block bg-[#8B4513] hover:bg-[#6B3410] text-white font-semibold px-8 py-3 rounded-lg transition-colors"
+          >
+            Pogledaj sve apartmane
+          </Link>
+        </div>
+      </section>
+
+      {/* ── Location map ── */}
+      <section className="bg-[#F5F0EB] py-16">
+        <div className="max-w-6xl mx-auto px-4">
+          <div className="text-center mb-10">
+            <p className="text-[#8B4513] font-semibold uppercase tracking-wider text-sm mb-2">Lokacija</p>
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">Kako nas pronaći</h2>
+            <p className="text-gray-500 max-w-xl mx-auto">
+              Smješteni smo u Crnoj Gori, lako dostupni i okruženi prirodom.
+            </p>
+          </div>
+          <div className="rounded-2xl overflow-hidden shadow-md">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2926.2980479183466!2d19.525302911854727!3d42.82431760552441!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x134d7d0462139d63%3A0xf070ac44ecc357c!2sApartments%20Lux!5e0!3m2!1sen!2srs!4v1777981099207!5m2!1sen!2srs"
+              width="100%"
+              height="450"
+              style={{ border: 0 }}
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              title="Apartmani LUX lokacija"
+            />
+          </div>
+          <div className="mt-4 flex justify-center text-sm">
+            <a
+              href="https://maps.google.com/?q=42.82443170552313,19.527872468027223"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 bg-white border border-gray-200 rounded-xl px-4 py-2 hover:border-[#8B4513] hover:text-[#8B4513] transition-colors text-gray-600"
+            >
+              📍 Otvori u Google Maps
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* ── CTA ── */}
+      <section className="bg-[#8B4513] text-white py-16">
+        <div className="max-w-2xl mx-auto px-4 text-center">
+          <h2 className="text-3xl md:text-4xl font-bold mb-4">Planirajte svoj odmor</h2>
+          <p className="text-white/80 text-lg mb-8">
+            Rezervišite vaš apartman danas i osigurajte nezaboravan odmor u prirodi.
+          </p>
+          <Link
+            href="/apartments"
+            className="inline-block bg-[#D4A853] hover:bg-[#c49843] text-[#2C1A0E] font-bold px-10 py-4 rounded-lg transition-colors text-lg"
+          >
+            Rezerviši sada
+          </Link>
+        </div>
+      </section>
+    </>
   );
 }

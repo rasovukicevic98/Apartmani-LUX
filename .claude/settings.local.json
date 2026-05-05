@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx create-next-app@latest . --typescript --tailwind --eslint --app --src-dir --import-alias \"@/*\" --no-git)",
+      "Bash(npx create-next-app@latest . --typescript --tailwind --eslint --app --src-dir --import-alias \"@/*\" --no-git --name apartmani-lux)",
+      "Read(//f/Projekti/**)",
+      "Bash(npx create-next-app@latest apartmani-lux-temp --typescript --tailwind --eslint --app --src-dir --import-alias \"@/*\" --no-git)",
+      "Bash(cp -r \"F:/Projekti/apartmani-lux-temp/.\" \"F:/Projekti/Apartmani LUX/\")",
+      "Bash(rm -rf \"F:/Projekti/apartmani-lux-temp\")",
+      "Bash(npm install *)",
+      "Bash(node scripts/generate-placeholders.mjs)",
+      "Bash(node -e \"const { bs } = require\\('date-fns/locale'\\); console.log\\(typeof bs\\)\")",
+      "Bash(npm run *)",
+      "mcp__Claude_Preview__preview_start",
+      "Bash(taskkill /F /IM node.exe)",
+      "PowerShell(Stop-Process -Name node -Force -ErrorAction SilentlyContinue)",
+      "Bash(node -e *)"
+    ]
+  }
+}
