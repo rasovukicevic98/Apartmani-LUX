@@ -19,8 +19,8 @@ export default function ApartmentsPage() {
           Naši apartmani
         </h1>
         <p className="text-gray-500 max-w-xl mx-auto">
-          Odaberite apartman koji odgovara vašim potrebama. Svaki apartman ima
-          detaljan prikaz dostupnosti u realnom vremenu.
+          Odaberite apartman koji odgovara vašim potrebama. Za svaki apartman
+          možete pogledati kalendar slobodnih termina.
         </p>
       </div>
 
@@ -45,7 +45,7 @@ export default function ApartmentsPage() {
 
       {/* Info note */}
       <div className="mt-12 bg-blue-50 border border-blue-100 rounded-xl p-5 text-sm text-blue-700 text-center">
-        Kalendar dostupnosti se automatski ažurira. Crveno označeni datumi su već rezervisani.
+        Kalendar dostupnosti se automatski usklađuje sa Booking.com i Airbnb rezervacijama. Zauzeti datumi su posivljeni i ne mogu se odabrati.
         Za pitanja kontaktirajte nas na{" "}
         <a href="tel:+38769480030" className="font-semibold underline">
           +387 69 480 030

@@ -12,7 +12,6 @@ export interface Apartment {
   pricePerNight: number; // EUR
   amenities: string[];
   images: string[]; // paths under /images/apartments/<slug>/
-  googleCalendarIcalUrl: string; // iCal URL from Google Calendar
 }
 
 export interface BookingFormData {

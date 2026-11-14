@@ -16,7 +16,7 @@ export default function ApartmentCard({ apartment }: Props) {
       <div className="relative h-48 overflow-hidden">
         <Image
           src={apartment.images[0]}
-          alt={apartment.name}
+          alt={`${apartment.name}, Apartmani LUX`}
           fill
           className="object-cover group-hover:scale-105 transition-transform duration-500"
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
@@ -39,11 +39,11 @@ export default function ApartmentCard({ apartment }: Props) {
           </span>
           <span className="flex items-center gap-1">
             <BedDouble size={15} className="text-[#8B4513]" />
-            {apartment.bedrooms} sobe
+            {apartment.bedrooms} {apartment.bedrooms === 1 ? "soba" : "sobe"}
           </span>
           <span className="flex items-center gap-1">
             <Bath size={15} className="text-[#8B4513]" />
-            {apartment.bathrooms} kupatilo
+            {apartment.bathrooms} {apartment.bathrooms === 1 ? "kupatilo" : "kupatila"}
           </span>
         </div>
 

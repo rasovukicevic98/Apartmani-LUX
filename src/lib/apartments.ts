@@ -1,4 +1,12 @@
 import { Apartment } from "./types";
+import imageList from "./apartment-images.generated.json";
+
+// Slike se čitaju automatski iz public/images/apartments/<slug>/ (vidi scripts/generate-image-list.mjs).
+const FALLBACK_IMAGE = "/images/property/property-1.jpeg";
+function imagesFor(slug: string): string[] {
+  const list = (imageList as Record<string, string[]>)[slug];
+  return list && list.length > 0 ? list : [FALLBACK_IMAGE];
+}
 
 export const apartments: Apartment[] = [
   {
@@ -24,8 +32,7 @@ export const apartments: Apartment[] = [
       "Terasa",
       "Roštilj",
     ],
-    images: ["/images/apartments/apartment-1/main.jpg"],
-    googleCalendarIcalUrl: "",
+    images: imagesFor("apartment-1"),
   },
   {
     id: "2",
@@ -48,8 +55,7 @@ export const apartments: Apartment[] = [
       "Kuhinja",
       "Terasa",
     ],
-    images: ["/images/apartments/apartment-2/main.jpg"],
-    googleCalendarIcalUrl: "",
+    images: imagesFor("apartment-2"),
   },
   {
     id: "3",
@@ -75,8 +81,7 @@ export const apartments: Apartment[] = [
       "Roštilj",
       "Dječje igralište",
     ],
-    images: ["/images/apartments/apartment-3/main.jpg"],
-    googleCalendarIcalUrl: "",
+    images: imagesFor("apartment-3"),
   },
   {
     id: "4",
@@ -100,8 +105,7 @@ export const apartments: Apartment[] = [
       "Roštilj",
       "Vrt",
     ],
-    images: ["/images/apartments/apartment-4/main.jpg"],
-    googleCalendarIcalUrl: "",
+    images: imagesFor("apartment-4"),
   },
 ];
 

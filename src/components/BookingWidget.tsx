@@ -3,24 +3,29 @@
 import { useState, useMemo } from "react";
 import { DayPicker, DateRange } from "react-day-picker";
 import "react-day-picker/style.css";
-import { format, differenceInCalendarDays, startOfDay, isWithinInterval, parseISO } from "date-fns";
-import { bs } from "date-fns/locale";
+import { format, differenceInCalendarDays, startOfDay, addDays } from "date-fns";
+import { srLatn } from "date-fns/locale";
 import { Users, Baby, Calendar, Phone, Mail, User, MessageSquare, Send, CheckCircle2 } from "lucide-react";
 import { Apartment } from "@/lib/types";
 
-interface BlockedISO {
+/** Zauzeti period, datumi "yyyy-MM-dd"; `end` je dan odjave i nije zauzet. */
+interface BlockedDates {
   start: string;
   end: string;
 }
 
 interface Props {
   apartment: Apartment;
-  blockedDatesISO: BlockedISO[];
+  blockedRanges: BlockedDates[];
 }
 
 type Step = "dates" | "guests" | "contact" | "success";
 
-export default function BookingWidget({ apartment, blockedDatesISO }: Props) {
+function toKey(d: Date) {
+  return format(d, "yyyy-MM-dd");
+}
+
+export default function BookingWidget({ apartment, blockedRanges }: Props) {
   const [step, setStep] = useState<Step>("dates");
   const [range, setRange] = useState<DateRange | undefined>();
   const [adults, setAdults] = useState(2);
@@ -31,34 +36,46 @@ export default function BookingWidget({ apartment, blockedDatesISO }: Props) {
   const [message, setMessage] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
-  const blockedRanges = useMemo(
-    () => blockedDatesISO.map((r) => ({ start: parseISO(r.start), end: parseISO(r.end) })),
-    [blockedDatesISO]
-  );
-
   const nights =
     range?.from && range?.to
       ? differenceInCalendarDays(range.to, range.from)
       : 0;
   const total = nights * apartment.pricePerNight;
 
+  /** Da li je noć koja počinje ovog dana već zauzeta. */
+  const isNightBooked = useMemo(() => {
+    return (day: Date) => {
+      const key = toKey(day);
+      return blockedRanges.some((r) => key >= r.start && key < r.end);
+    };
+  }, [blockedRanges]);
+
+  /** Da li su sve noći od dolaska do odlaska slobodne. */
+  function nightsFree(from: Date, to: Date) {
+    for (let d = startOfDay(from); d < startOfDay(to); d = addDays(d, 1)) {
+      if (isNightBooked(d)) return false;
+    }
+    return true;
+  }
+
   function isDayDisabled(day: Date): boolean {
     const d = startOfDay(day);
     if (d < startOfDay(new Date())) return true;
-    return blockedRanges.some((r) =>
-      isWithinInterval(d, { start: r.start, end: r.end })
-    );
+    // Dok gost bira dan odlaska, dozvoli i dan kad počinje sljedeća rezervacija.
+    // (react-day-picker nakon prvog klika daje from === to ili to prazno)
+    const pickingCheckout =
+      range?.from && (!range.to || range.to.getTime() === range.from.getTime());
+    if (pickingCheckout && range?.from && d > startOfDay(range.from)) {
+      return !nightsFree(range.from, d);
+    }
+    return isNightBooked(d);
   }
 
   function handleRangeSelect(r: DateRange | undefined) {
     if (!r) { setRange(undefined); return; }
-    // If selected range crosses a blocked day, reset
-    if (r.from && r.to) {
-      let d = new Date(r.from);
-      while (d <= r.to) {
-        if (isDayDisabled(d) && d > r.from) { setRange({ from: r.from, to: undefined }); return; }
-        d = new Date(d.getTime() + 86400000);
-      }
+    if (r.from && r.to && !nightsFree(r.from, r.to)) {
+      setRange({ from: r.to, to: undefined });
+      return;
     }
     setRange(r);
   }
@@ -129,7 +146,7 @@ export default function BookingWidget({ apartment, blockedDatesISO }: Props) {
         </div>
         {nights > 0 && (
           <p className="text-white/80 text-sm mt-1">
-            {nights} {nights === 1 ? "noć" : nights < 5 ? "noći" : "noći"} × {apartment.pricePerNight} € ={" "}
+            {nights} {nights === 1 ? "noć" : "noći"} × {apartment.pricePerNight} € ={" "}
             <strong>{total} €</strong>
           </p>
         )}
@@ -171,7 +188,7 @@ export default function BookingWidget({ apartment, blockedDatesISO }: Props) {
               selected={range}
               onSelect={handleRangeSelect}
               disabled={isDayDisabled}
-              locale={bs}
+              locale={srLatn}
               numberOfMonths={1}
             />
             {range?.from && range?.to && (
@@ -292,8 +309,8 @@ export default function BookingWidget({ apartment, blockedDatesISO }: Props) {
             </div>
 
             <p className="text-xs text-gray-400">
-              Klikom na "Pošalji upit" otvorit će se vaš email klijent s popunjenim
-              podacima. Potvrda rezervacije stiže nakon što primit naš odgovor.
+              Klikom na „Pošalji upit“ otvorit će se vaš email klijent s popunjenim
+              podacima. Rezervacija je potvrđena kad od nas primite odgovor.
             </p>
 
             <div className="flex gap-2">

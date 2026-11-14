@@ -6,9 +6,13 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "images": "node scripts/generate-image-list.mjs",
+    "predev": "npm run images",
+    "prebuild": "npm run images"
   },
   "dependencies": {
+    "@emailjs/browser": "^4.4.1",
     "canvas": "^3.2.3",
     "date-fns": "^4.1.0",
     "ical.js": "^2.2.1",

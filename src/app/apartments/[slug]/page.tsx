@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import Image from "next/image";
+import Link from "next/link";
 import { apartments, getApartmentBySlug } from "@/lib/apartments";
 import { fetchBlockedDates } from "@/lib/calendar";
 import {
@@ -19,6 +19,9 @@ import {
 } from "lucide-react";
 import BookingWidget from "@/components/BookingWidget";
 import ImageGallery from "@/components/ImageGallery";
+
+// Zauzeti datumi se osvježavaju svakih 15 minuta.
+export const revalidate = 900;
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -56,21 +59,21 @@ export default async function ApartmentDetailPage({ params }: Props) {
   const apt = getApartmentBySlug(slug);
   if (!apt) notFound();
 
-  const blockedRanges = await fetchBlockedDates(apt.googleCalendarIcalUrl);
-  const blockedDatesISO = blockedRanges.map((r) => ({
-    start: r.start.toISOString(),
-    end: r.end.toISOString(),
+  // Samo datumi idu ka pregledaču, bez linkova i detalja rezervacija.
+  const blockedRanges = (await fetchBlockedDates(apt.slug)).map(({ start, end }) => ({
+    start,
+    end,
   }));
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-10">
       {/* Back link */}
-      <a
+      <Link
         href="/apartments"
         className="inline-flex items-center gap-1 text-sm text-[#8B4513] hover:underline mb-6"
       >
         ← Svi apartmani
-      </a>
+      </Link>
 
       {/* Title row */}
       <div className="flex flex-wrap items-start justify-between gap-4 mb-6">
@@ -151,7 +154,7 @@ export default async function ApartmentDetailPage({ params }: Props) {
           <div className="sticky top-20">
             <BookingWidget
               apartment={apt}
-              blockedDatesISO={blockedDatesISO}
+              blockedRanges={blockedRanges}
             />
           </div>
         </div>

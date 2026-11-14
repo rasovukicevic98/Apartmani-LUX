@@ -3,11 +3,22 @@ import Link from "next/link";
 import { MapPin, Star, Users, Calendar, CheckCircle } from "lucide-react";
 import { apartments } from "@/lib/apartments";
 import ApartmentCard from "@/components/ApartmentCard";
+import PropertyGallery from "@/components/PropertyGallery";
 
 const propertyImages = [
-  { src: "/images/property/property-1.jpg", alt: "Drone snimak imanja Apartmani LUX" },
-  { src: "/images/property/property-2.jpg", alt: "Apartmani LUX - ulaz sa natpisom" },
-  { src: "/images/property/property-3.jpg", alt: "Uređeno dvorište i vrt" },
+  // imanje-4 i imanje-10 nisu uključene jer su skoro iste kao property-1 i imanje-1
+  { src: "/images/property/property-1.jpeg", alt: "Kuće Apartmana LUX sa crvenim krovovima ispod šumovitog brda" },
+  { src: "/images/property/imanje-1.jpeg", alt: "Kuće sa crvenim krovovima i drvenom ogradom uz put" },
+  { src: "/images/property/imanje-2.jpeg", alt: "Prilazni put do apartmana okružen zelenilom" },
+  { src: "/images/property/imanje-5.jpeg", alt: "Drvena sjenica i drvena kuća na travnjaku" },
+  { src: "/images/property/imanje-6.jpeg", alt: "Sjenica na prostranom travnjaku" },
+  { src: "/images/property/imanje-7.jpeg", alt: "Drvena kuća sa terasom i uređen travnjak" },
+  { src: "/images/property/imanje-8.jpeg", alt: "Sjenica sa klupama okružena mladim drvećem" },
+  { src: "/images/property/imanje-9.jpeg", alt: "Bijela kuća uz put kroz imanje" },
+  { src: "/images/property/imanje-11.jpeg", alt: "Staza i ograda uz drvenu kuću sa crvenim krovom" },
+  { src: "/images/property/imanje-12.jpeg", alt: "Natkriveni parking za goste" },
+  { src: "/images/property/imanje-13.jpeg", alt: "Drvored i parking uz drvenu ogradu" },
+  { src: "/images/property/imanje-14.jpeg", alt: "Drvena kuća i staza kroz travnjak" },
 ];
 
 const features = [
@@ -23,8 +34,8 @@ export default function HomePage() {
       {/* ── Hero ── */}
       <section className="relative h-[70vh] min-h-[420px] flex items-center justify-center overflow-hidden">
         <Image
-          src="/images/property/property-1.jpg"
-          alt="Apartmani LUX"
+          src="/images/property/property-1.jpeg"
+          alt="Apartmani LUX, kuće sa crvenim krovovima okružene prirodom"
           fill
           priority
           className="object-cover"
@@ -105,7 +116,7 @@ export default function HomePage() {
           </div>
 
           <div className="grid grid-cols-2 gap-3">
-            {propertyImages.map((img, i) => (
+            {propertyImages.slice(0,3).map((img, i) => (
               <div
                 key={img.src}
                 className={`relative rounded-xl overflow-hidden ${
@@ -132,19 +143,7 @@ export default function HomePage() {
             <p className="text-[#8B4513] font-semibold uppercase tracking-wider text-sm mb-2">Galerija</p>
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900">Naše imanje</h2>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {propertyImages.map((img) => (
-              <div key={img.src} className="relative h-64 rounded-xl overflow-hidden group">
-                <Image
-                  src={img.src}
-                  alt={img.alt}
-                  fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-500"
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                />
-              </div>
-            ))}
-          </div>
+          <PropertyGallery images={propertyImages} limit={6} />
         </div>
       </section>
 
@@ -154,7 +153,7 @@ export default function HomePage() {
           <p className="text-[#8B4513] font-semibold uppercase tracking-wider text-sm mb-2">Smještaj</p>
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">Naši apartmani</h2>
           <p className="text-gray-500 max-w-xl mx-auto">
-            Odaberite apartman koji odgovara vašim potrebama i rezervišite odmah online.
+            Odaberite apartman koji odgovara vašim potrebama i pošaljite upit za rezervaciju online.
           </p>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
